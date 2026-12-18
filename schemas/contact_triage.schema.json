@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contact_triage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [ "workItemId", "schemaVersion", "classification", "reason", "paymentEvidenceMessageId", "confidence" ],
+  "properties": {
+    "workItemId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "string", "enum": [ "1.0" ] },
+    "classification": { "type": "string", "enum": [ "client", "lead", "personal" ] },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "paymentEvidenceMessageId": { "type": [ "string", "null" ], "maxLength": 200 },
+    "confidence": { "type": "string", "enum": [ "high", "medium", "low" ] }
+  }
+}

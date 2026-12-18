@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "readyForCloserButNotHandedOver"],
+  "properties": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "painCategory", "objections", "seriousness", "closerSummary"],
+      "properties": {
+        "fullName": { "type": ["string", "null"], "maxLength": 200 },
+        "ageYears": { "type": ["integer", "null"], "minimum": 10, "maximum": 100 },
+        "heightCm": { "type": ["number", "null"], "minimum": 80, "maximum": 250 },
+        "weightKg": { "type": ["number", "null"], "minimum": 25, "maximum": 350 },
+        "goal": { "type": "string", "enum": ["fat_loss", "muscle_gain", "recomp", "fitness", "health", "other"] },
+        "goalDetails": { "type": ["string", "null"], "maxLength": 1000 },
+        "occupation": { "type": ["string", "null"], "maxLength": 150 },
+        "pastAttempts": { "type": ["string", "null"], "maxLength": 1000 },
+        "painPoint": { "type": ["string", "null"], "maxLength": 1000 },
+        "painCategory": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "objections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "text"],
+            "properties": {
+              "code": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "messageId": { "type": ["string", "null"], "maxLength": 200 }
+            }
+          }
+        },
+        "seriousness": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "closerSummary": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    },
+    "handover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detected"],
+      "properties": {
+        "detected": { "type": "boolean" },
+        "messageId": { "type": ["string", "null"], "maxLength": 200 },
+        "closerName": { "type": ["string", "null"], "maxLength": 150 }
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["score", "subscores", "mistakes", "strengths", "coachingTip"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "subscores": { "type": "object" },
+        "mistakes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "messageId", "quote", "explanation"],
+            "properties": {
+              "code": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+              "messageId": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "quote": { "type": "string", "maxLength": 200 },
+              "explanation": { "type": "string", "minLength": 1, "maxLength": 1000 }
+            }
+          }
+        },
+        "strengths": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "coachingTip": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "readyForCloserButNotHandedOver": { "type": "boolean" },
+    "creativeSuggestion": { "type": ["string", "null"], "maxLength": 200 },
+    "referralMention": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "messageId"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "promisedToPay": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["messageId"],
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "callBooking": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["detected"],
+      "properties": {
+        "detected": { "type": "boolean" },
+        "messageId": { "type": ["string", "null"], "maxLength": 200 },
+        "scheduledAtLocal": { "type": ["string", "null"], "maxLength": 64 },
+        "timeZone": { "type": ["string", "null"], "maxLength": 64 },
+        "withEmployeeName": { "type": ["string", "null"], "maxLength": 150 },
+        "notes": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    },
+    "callOutcome": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "attended": { "type": ["boolean", "null"] },
+        "messageId": { "type": ["string", "null"], "maxLength": 200 }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "payment_screenshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workItemId",
+    "schemaVersion",
+    "verdict",
+    "extracted",
+    "match",
+    "fraudSignals",
+    "summary",
+    "confidence"
+  ],
+  "properties": {
+    "workItemId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "string", "enum": [ "1.0" ] },
+    "verdict": { "type": "string", "enum": [ "Match", "PartialMatch", "Mismatch", "Unreadable", "SuspectedFake" ] },
+    "extracted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "amount", "currency", "transferDateTime", "referenceNumber", "senderName", "receiverAccount" ],
+      "properties": {
+        "amount": { "type": [ "number", "null" ], "minimum": 0 },
+        "currency": { "type": [ "string", "null" ], "maxLength": 10 },
+        "transferDateTime": { "type": [ "string", "null" ], "maxLength": 64 },
+        "referenceNumber": { "type": [ "string", "null" ], "maxLength": 120 },
+        "senderName": { "type": [ "string", "null" ], "maxLength": 200 },
+        "receiverAccount": { "type": [ "string", "null" ], "maxLength": 200 }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "amountMatches", "currencyMatches", "datePlausible", "receiverMatches" ],
+      "properties": {
+        "amountMatches": { "type": "boolean" },
+        "currencyMatches": { "type": "boolean" },
+        "datePlausible": { "type": "boolean" },
+        "receiverMatches": { "type": "boolean" }
+      }
+    },
+    "fraudSignals": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

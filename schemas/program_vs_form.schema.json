@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "program_vs_form",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workItemId",
+    "schemaVersion",
+    "alignmentScore",
+    "mismatches",
+    "injuriesAddressed",
+    "recommendations",
+    "summary"
+  ],
+  "properties": {
+    "workItemId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "string", "enum": [ "1.0" ] },
+    "alignmentScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "area", "formValue", "programValue", "severity" ],
+        "properties": {
+          "area": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "formValue": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "programValue": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "severity": { "type": "string", "enum": [ "Low", "Medium", "High", "Critical" ] }
+        }
+      }
+    },
+    "injuriesAddressed": { "type": "boolean" },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 }
+  }
+}

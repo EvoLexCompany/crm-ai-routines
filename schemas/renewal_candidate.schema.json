@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "renewal_candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "workItemId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "string", "enum": [ "1.0" ] },
+    "likelihoodScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "likelihood": { "type": [ "string", "integer" ] },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    },
+    "talkingPoints": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    },
+    "askForReferral": { "type": "boolean" },
+    "askForReview": { "type": "boolean" },
+    "recommendedTier": { "type": [ "string", "null" ], "maxLength": 120 },
+    "objections": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "suggestedOpener": { "type": [ "string", "null" ], "maxLength": 1000 },
+    "summary": { "type": [ "string", "null" ], "maxLength": 2000 }
+  }
+}

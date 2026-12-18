@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clientMood", "risk"],
+  "properties": {
+    "review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["score", "subscores", "mistakes", "strengths", "coachingTip"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "subscores": { "type": "object" },
+        "mistakes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "messageId", "quote", "explanation"],
+            "properties": {
+              "code": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+              "messageId": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "quote": { "type": "string", "maxLength": 200 },
+              "explanation": { "type": "string", "minLength": 1, "maxLength": 1000 }
+            }
+          }
+        },
+        "strengths": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "coachingTip": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "clientMood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "trend", "reasons"],
+      "properties": {
+        "level": { "type": "integer", "minimum": -2, "maximum": 2 },
+        "trend": { "type": "string", "enum": ["improving", "stable", "declining"] },
+        "reasons": { "type": "array", "items": { "type": "string", "maxLength": 500 } }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reasons"],
+      "properties": {
+        "level": { "type": "string", "enum": ["none", "low", "medium", "high", "critical"] },
+        "reasons": { "type": "array", "items": { "type": "string", "maxLength": 500 } }
+      }
+    },
+    "satisfactionAnswer": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["value", "messageId"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "firstWeekIssues": {
+      "type": ["array", "null"],
+      "items": { "type": "string", "maxLength": 500 }
+    },
+    "monthlyFormSummary": { "type": ["string", "null"], "maxLength": 2000 },
+    "monthlyCallNeed": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["priority", "reason"],
+      "properties": {
+        "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    }
+  }
+}

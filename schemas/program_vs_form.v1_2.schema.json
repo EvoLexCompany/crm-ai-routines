@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "program_vs_form_v1_2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workItemId",
+    "schemaVersion",
+    "profileFound"
+  ],
+  "properties": {
+    "workItemId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "string", "enum": [ "1.2" ] },
+    "profileFound": { "type": "boolean" },
+    "notFoundReason": { "type": [ "string", "null" ], "maxLength": 500 },
+    "fitXpertProfileUrl": { "type": [ "string", "null" ], "maxLength": 500 },
+    "alignmentScore": { "type": [ "integer", "null" ], "minimum": 0, "maximum": 100 },
+    "observed": {
+      "type": [ "object", "null" ],
+      "additionalProperties": false,
+      "properties": {
+        "intakeFormFound": { "type": [ "boolean", "null" ] },
+        "programCreatedAt": { "type": [ "string", "null" ], "maxLength": 40 },
+        "programDeliveredAt": { "type": [ "string", "null" ], "maxLength": 40 },
+        "lastModificationAt": { "type": [ "string", "null" ], "maxLength": 40 },
+        "currentPhase": { "type": [ "string", "null" ], "maxLength": 120 },
+        "monthlyFormSubmittedAt": { "type": [ "string", "null" ], "maxLength": 40 },
+        "changeRequests": {
+          "type": [ "array", "null" ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "requestedAt": { "type": [ "string", "null" ], "maxLength": 40 },
+              "completedAt": { "type": [ "string", "null" ], "maxLength": 40 }
+            }
+          }
+        }
+      }
+    },
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "category", "area", "formValue", "programValue", "severity" ],
+        "properties": {
+          "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "area": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "formValue": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "programValue": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "severity": { "type": "string", "enum": [ "Low", "Medium", "High", "Critical" ] },
+          "evidenceLocation": { "type": [ "string", "null" ], "maxLength": 500 }
+        }
+      }
+    },
+    "previousFindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [ "findingId", "stillPresent" ],
+        "properties": {
+          "findingId": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "stillPresent": { "type": "boolean" }
+        }
+      }
+    },
+    "injuriesAddressed": { "type": [ "boolean", "null" ] },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+    },
+    "summary": { "type": [ "string", "null" ], "maxLength": 2000 }
+  }
+}
